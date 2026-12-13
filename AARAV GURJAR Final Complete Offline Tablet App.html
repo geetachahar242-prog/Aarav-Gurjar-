@@ -1,0 +1,3198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>AARAV GURJAR — Offline Tablet Suite</title>
+  <style>
+    /* =====================================================================
+       1. AARAV GURJAR — SELF-CONTAINED DESIGN SYSTEM & RESPONSIVE LAYOUT
+       Zero external CDN or network dependencies. 100% offline-capable.
+       ===================================================================== */
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --accent: #0d9488;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --success: #15803d;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
+      --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.22);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: var(--font-sans);
+      background: var(--bg-app);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 13px;
+      min-height: 36px;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      min-height: 32px;
+      font-size: 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-subtle {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    .btn-subtle:hover {
+      background: #e2e8f0;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .input-field:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    }
+
+    /* App Shell */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .app-header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+      z-index: 20;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #0d9488);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 15px;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+    }
+
+    .status-dot.online {
+      background: #38bdf8;
+    }
+
+    .nav-bar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      z-index: 15;
+    }
+
+    .nav-tab {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .nav-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 16px;
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-title {
+      margin: 0 0 10px 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    /* =====================================================================
+       2. WHOLE WIDE-OPEN NOTEPAD MODE
+       ===================================================================== */
+    body.notepad-wide-mode {
+      overflow: hidden;
+    }
+
+    body.notepad-wide-mode .app-header,
+    body.notepad-wide-mode .nav-bar {
+      display: none !important;
+    }
+
+    body.notepad-wide-mode .main-content {
+      padding: 0 !important;
+      max-width: none !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      margin: 0 !important;
+    }
+
+    #module-notepad.wide-active {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 50;
+      background: #fffdf8;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .canvas-stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #fffdf8;
+    }
+
+    #notepad-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      user-select: none;
+    }
+
+    .text-boxes-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 6;
+    }
+
+    .canvas-text-item {
+      position: absolute;
+      min-width: 150px;
+      max-width: 400px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1.5px dashed rgba(29, 78, 216, 0.55);
+      background: rgba(255, 255, 255, 0.92);
+      pointer-events: auto;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+      line-height: 1.25;
+      touch-action: none;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .canvas-text-item.selected {
+      border-style: solid;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.2);
+    }
+
+    .text-move-grip {
+      display: inline-block;
+      padding: 3px 6px;
+      border-radius: 5px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: grab;
+      user-select: none;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .text-native-area {
+      flex: 1;
+      min-width: 90px;
+      min-height: 32px;
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-size: inherit;
+      line-height: 1.25;
+      resize: both;
+      outline: none;
+      padding: 0;
+      margin: 0;
+      touch-action: auto;
+    }
+
+    .wide-floating-bar {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 70;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wide-pill-btn {
+      background: rgba(15, 23, 42, 0.88);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-pill);
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(6px);
+    }
+
+    .wide-drawer {
+      position: fixed;
+      top: 58px;
+      right: 12px;
+      width: min(380px, calc(100vw - 24px));
+      max-height: calc(100vh - 76px);
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-lg);
+      z-index: 75;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tool-btn.active {
+      background: var(--primary) !important;
+      color: #ffffff !important;
+      border-color: var(--primary) !important;
+    }
+
+    .size-btn.active {
+      background: var(--accent) !important;
+      color: #ffffff !important;
+      border-color: var(--accent) !important;
+    }
+
+    /* Color & Mixing Studio */
+    .color-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sl-surface {
+      position: relative;
+      width: 100%;
+      height: 112px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      cursor: crosshair;
+      touch-action: none;
+      overflow: hidden;
+    }
+
+    .sl-marker {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1.5px #0f172a;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hue-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 13px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%);
+      outline: none;
+    }
+
+    .hue-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #0f172a;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    .wells-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .well-btn {
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 3px;
+    }
+
+    .well-btn.selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.35);
+    }
+
+    /* Modals & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 120;
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 150;
+      box-shadow: var(--shadow-md);
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .list-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .badge-high {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .audit-box {
+      max-height: 190px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      background: var(--bg-subtle);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body class="notepad-wide-mode">
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-mark">AG</div>
+        <div>
+          <h1 class="brand-title">AARAV GURJAR</h1>
+          <div class="brand-sub">Offline-First Zero-Trust Tablet Suite</div>
+        </div>
+      </div>
+
+      <div class="status-row">
+        <span id="connection-pill" class="status-pill">
+          <span id="connection-dot" class="status-dot"></span>
+          <span id="connection-label">Offline Ready</span>
+        </span>
+        <span id="vault-pill" class="status-pill">
+          <span id="vault-label">Vault: Demo/Local</span>
+        </span>
+        <button type="button" onclick="openPasscodeModal('setup')" class="btn btn-sm btn-subtle">Passcode</button>
+        <button type="button" onclick="lockVaultNow()" class="btn btn-sm btn-danger">Lock Vault</button>
+      </div>
+    </header>
+
+    <!-- Primary Navigation -->
+    <nav class="nav-bar" aria-label="Main Modules">
+      <button type="button" id="nav-notepad" onclick="openModule('notepad')" class="nav-tab active">Pen Notepad (Wide)</button>
+      <button type="button" id="nav-reminders" onclick="openModule('reminders')" class="nav-tab">Reminders</button>
+      <button type="button" id="nav-files" onclick="openModule('files')" class="nav-tab">File Folder</button>
+      <button type="button" id="nav-ai" onclick="openModule('ai')" class="nav-tab">AI Coach</button>
+      <button type="button" id="nav-security" onclick="openModule('security')" class="nav-tab">Security &amp; Log</button>
+    </nav>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <!-- 1. WHOLE WIDE-OPEN PEN NOTEPAD -->
+      <section id="module-notepad" class="wide-active">
+        <!-- Floating Controls in Wide View -->
+        <div class="wide-floating-bar">
+          <button type="button" id="toggle-drawer-btn" onclick="toggleNotepadDrawer()" class="wide-pill-btn">Tools</button>
+          <button type="button" onclick="exitWideViewTo('reminders')" class="wide-pill-btn">Exit Wide</button>
+        </div>
+
+        <!-- Floating Tools & Color Mixing Drawer -->
+        <aside id="notepad-drawer" class="wide-drawer hidden" aria-label="Notepad Tools">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:14px;">AARAV GURJAR Pen Studio</strong>
+            <button type="button" onclick="toggleNotepadDrawer(false)" class="btn btn-sm btn-subtle">Close</button>
+          </div>
+
+          <!-- Pages & Title -->
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+              <span id="page-indicator" style="font-size:12px;font-weight:800;">Page 1 of 1</span>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <button type="button" onclick="prevNotepadPage()" class="btn btn-sm btn-subtle">Prev</button>
+                <button type="button" onclick="nextNotepadPage()" class="btn btn-sm btn-subtle">Next</button>
+                <button type="button" onclick="addNotepadPage()" class="btn btn-sm btn-primary">+ Add Page</button>
+                <button type="button" onclick="deleteNotepadPage()" class="btn btn-sm btn-danger">Del Page</button>
+              </div>
+            </div>
+            <input id="page-title-input" type="text" placeholder="Page title (optional)" oninput="onPageTitleChange(this.value)" class="input-field" style="padding:6px 10px;font-size:12px;" />
+          </div>
+
+          <!-- Drawing & Editing Tools -->
+          <div>
+            <div style="font-size:11px;font-weight:800;color:var(--text-muted);margin-bottom:6px;">TOOLS</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <button type="button" data-tool="pen" onclick="selectTool('pen')" class="btn btn-sm btn-subtle tool-btn active">Pen</button>
+              <button type="button" data-tool="sketch" onclick="selectTool('sketch')" class="btn btn-sm btn-subtle tool-btn">Sketch</button>
+              <button type="button" data-tool="pencil" onclick="selectTool('pencil')" class="btn btn-sm btn-subtle tool-btn">Pencil</button>
+              <button type="button" data-tool="highlighter" onclick="selectTool('highlighter')" class="btn btn-sm btn-subtle tool-btn">Highlighter</button>
+              <button type="button" data-tool="eraser" onclick="selectTool('eraser')" class="btn btn-sm btn-subtle tool-btn">Eraser</button>
+              <button type="button" data-tool="displace" onclick="selectTool('displace')" class="btn btn-sm btn-subtle tool-btn">Displace</button>
+              <button type="button" data-tool="text" onclick="selectTool('text')" class="btn btn-sm btn-subtle tool-btn">Text</button>
+              <button type="button" data-tool="move_pic" onclick="selectTool('move_pic')" class="btn btn-sm btn-subtle tool-btn">Move Pic</button>
+            </div>
+          </div>
+
+          <!-- Size Options: Small / Medium / Wide -->
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+              <span style="font-size:11px;font-weight:800;color:var(--text-muted);">SIZE</span>
+              <span id="size-readout" style="font-size:11px;font-weight:700;color:var(--text-muted);">MEDIUM (5px)</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:6px;">
+              <button type="button" data-size="small" onclick="selectSizePreset('small')" class="btn btn-sm btn-subtle size-btn">Small</button>
+              <button type="button" data-size="medium" onclick="selectSizePreset('medium')" class="btn btn-sm btn-subtle size-btn active">Medium</button>
+              <button type="button" data-size="wide" onclick="selectSizePreset('wide')" class="btn btn-sm btn-subtle size-btn">Wide</button>
+            </div>
+          </div>
+
+          <!-- Color Picker & Pigment/Light Mixing Studio -->
+          <div class="color-box">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+              <span style="font-size:12px;font-weight:800;">Color &amp; Mixing</span>
+              <div style="display:flex;gap:4px;">
+                <button type="button" id="mode-pigment-btn" onclick="setMixMode('pigment')" class="btn btn-sm btn-primary">Pigment</button>
+                <button type="button" id="mode-light-btn" onclick="setMixMode('light')" class="btn btn-sm btn-subtle">Light</button>
+              </div>
+            </div>
+
+            <div id="sl-pad" class="sl-surface" title="Saturation &amp; Lightness">
+              <div id="sl-marker" class="sl-marker"></div>
+            </div>
+
+            <input id="hue-slider" type="range" min="0" max="360" value="220" oninput="onHueInput(this.value)" class="hue-range" aria-label="Hue Spectrum" />
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div id="active-color-chip" style="width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border);"></div>
+                <div>
+                  <input id="hex-input" type="text" maxlength="7" value="#0f172a" onchange="onHexInput(this.value)" class="input-field" style="width:92px;padding:4px 7px;font-size:12px;font-family:var(--font-mono);" />
+                  <div id="rgb-readout" style="font-size:10px;color:var(--text-muted);margin-top:2px;">RGB(15, 23, 42)</div>
+                </div>
+              </div>
+              <button type="button" onclick="applyPickerColor()" class="btn btn-sm btn-primary">Use</button>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:2px;">
+              <span style="font-size:11px;font-weight:700;">Mixing Wells</span>
+              <select id="blend-ratio-select" class="input-field" style="width:auto;padding:3px 7px;font-size:11px;">
+                <option value="0.25">25% Blend</option>
+                <option value="0.5" selected>50% Blend</option>
+                <option value="0.75">75% Blend</option>
+              </select>
+            </div>
+
+            <div id="mixing-wells" class="wells-grid"></div>
+
+            <div style="display:flex;gap:6px;">
+              <button type="button" onclick="blendIntoSelectedWell()" class="btn btn-sm btn-subtle" style="flex:1;">Mix Active</button>
+              <button type="button" onclick="pickSelectedWell()" class="btn btn-sm btn-accent" style="flex:1;">Use Well</button>
+              <button type="button" onclick="resetWells()" class="btn btn-sm btn-subtle">Reset</button>
+            </div>
+          </div>
+
+          <!-- Shape, Picture, Paper, Stylus & History -->
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+            <button type="button" id="autoshape-toggle-btn" onclick="toggleAutoShape()" class="btn btn-sm btn-subtle">Auto Shape: OFF</button>
+            <button type="button" onclick="triggerImagePick()" class="btn btn-sm btn-subtle">+ Picture</button>
+            <button type="button" id="stylus-toggle-btn" onclick="toggleStylusOnly()" class="btn btn-sm btn-subtle">Stylus Only: OFF</button>
+            <select id="paper-select" onchange="setPaperStyle(this.value)" class="input-field" style="width:auto;padding:5px 8px;font-size:12px;">
+              <option value="ruled">Ruled</option>
+              <option value="grid">Grid</option>
+              <option value="blank">Blank</option>
+            </select>
+            <span id="input-mode-indicator" style="font-size:11px;font-weight:700;color:var(--text-muted);width:100%;">Input: Pen / Touch / Mouse</span>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" onclick="undoStroke()" class="btn btn-sm btn-subtle">Undo</button>
+            <button type="button" onclick="redoStroke()" class="btn btn-sm btn-subtle">Redo</button>
+            <button type="button" onclick="clearCurrentPage()" class="btn btn-sm btn-danger">Clear</button>
+            <button type="button" onclick="requestExportPng()" class="btn btn-sm btn-accent">Export PNG</button>
+          </div>
+
+          <!-- Quick Module Switcher Inside Drawer -->
+          <div style="border-top:1px solid var(--border);padding-top:10px;display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" onclick="exitWideViewTo('reminders')" class="btn btn-sm btn-subtle">Reminders</button>
+            <button type="button" onclick="exitWideViewTo('files')" class="btn btn-sm btn-subtle">File Folder</button>
+            <button type="button" onclick="exitWideViewTo('ai')" class="btn btn-sm btn-subtle">AI Coach</button>
+            <button type="button" onclick="exitWideViewTo('security')" class="btn btn-sm btn-subtle">Security</button>
+          </div>
+        </aside>
+
+        <input id="picture-input" type="file" accept="image/*" class="hidden" onchange="onPictureSelected(event)" />
+
+        <div id="canvas-stage" class="canvas-stage">
+          <canvas id="notepad-canvas"></canvas>
+          <div id="text-boxes-layer" class="text-boxes-layer"></div>
+        </div>
+      </section>
+
+      <!-- 2. REMINDERS MODULE -->
+      <section id="module-reminders" class="hidden">
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="card-title">New Reminder</h2>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <input id="reminder-title-input" type="text" placeholder="What do you need to remember?" class="input-field" />
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <input id="reminder-date-input" type="date" class="input-field" style="flex:1;min-width:140px;" />
+                <input id="reminder-time-input" type="time" class="input-field" style="flex:1;min-width:130px;" />
+                <select id="reminder-priority-input" class="input-field" style="flex:1;min-width:140px;">
+                  <option value="normal">Normal Priority</option>
+                  <option value="high">High Priority</option>
+                </select>
+              </div>
+              <textarea id="reminder-notes-input" rows="2" placeholder="Optional notes or details..." class="input-field"></textarea>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" onclick="addReminderItem()" class="btn btn-primary">Add Reminder</button>
+                <button type="button" onclick="requestAlertPermissionAndNotify()" class="btn btn-accent">Alert Me (Permission)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <h2 class="card-title" style="margin:0;">Reminders List</h2>
+              <div style="display:flex;gap:6px;">
+                <button type="button" onclick="setReminderFilter('all')" class="btn btn-sm btn-subtle">All</button>
+                <button type="button" onclick="setReminderFilter('open')" class="btn btn-sm btn-subtle">Open</button>
+                <button type="button" onclick="setReminderFilter('done')" class="btn btn-sm btn-subtle">Done</button>
+              </div>
+            </div>
+            <div id="reminders-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. FILE FOLDER VAULT MODULE (INDEXEDDB BACKED) -->
+      <section id="module-files" class="hidden">
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="card-title">Folders &amp; Upload (IndexedDB)</h2>
+            <div style="display:flex;gap:8px;margin-bottom:12px;">
+              <input id="new-folder-input" type="text" placeholder="New folder name (e.g. Study, IDs)" class="input-field" />
+              <button type="button" onclick="createFolderItem()" class="btn btn-primary">Create</button>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <select id="active-folder-select" onchange="renderFilesList()" class="input-field" style="flex:1;min-width:160px;"></select>
+              <button type="button" onclick="triggerVaultFilePick()" class="btn btn-accent">Upload File</button>
+              <input id="vault-file-input" type="file" class="hidden" onchange="onVaultFileSelected(event)" />
+            </div>
+            <p style="font-size:12px;color:var(--text-muted);margin:10px 0 0 0;">
+              Stored locally in IndexedDB and protected by your vault state. Permission is requested before import or download.
+            </p>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Stored Files</h2>
+            <div id="files-list"></div>
+            <div id="file-preview-box" class="hidden" style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <strong id="preview-file-title" style="font-size:13px;"></strong>
+                <button type="button" onclick="closeFilePreview()" class="btn btn-sm btn-subtle">Hide</button>
+              </div>
+              <div id="preview-file-content" style="max-height:240px;overflow:auto;font-size:12px;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. AI "WHAT TO DO" COACH MODULE -->
+      <section id="module-ai" class="hidden">
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="card-title">Offline AI "What to Do" Coach</h2>
+            <p style="font-size:13px;color:var(--text-muted);margin-top:0;">
+              Works 100% offline over your local reminders, notepad pages, and IndexedDB file vault.
+            </p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+              <button type="button" onclick="generateOfflineCoachPlan()" class="btn btn-primary">Tell Me What to Do</button>
+              <input id="ai-focus-input" type="text" placeholder="Optional focus (e.g. exam, project)" class="input-field" style="flex:1;min-width:180px;" />
+            </div>
+            <div id="offline-coach-output" class="list-item" style="display:block;white-space:pre-line;font-size:13px;line-height:1.5;">
+              Tap "Tell Me What to Do" to generate your prioritized offline action plan.
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Optional Online Gemini AI (Permission-Gated)</h2>
+            <p style="font-size:12px;color:var(--text-muted);margin-top:0;">
+              Only runs when online and after you explicitly allow the permission prompt.
+            </p>
+            <input id="gemini-key-input" type="password" placeholder="Paste Gemini API Key (optional)" class="input-field" style="margin-bottom:8px;" />
+            <textarea id="gemini-prompt-input" rows="3" placeholder="Ask Gemini to plan your day or organize tasks..." class="input-field" style="margin-bottom:8px;"></textarea>
+            <button type="button" onclick="requestOnlineGemini()" class="btn btn-accent">Ask Online AI (Ask Permission)</button>
+            <div id="online-ai-output" style="margin-top:10px;font-size:12px;color:var(--text-muted);white-space:pre-wrap;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. ZERO-TRUST SECURITY & AUDIT LOG MODULE -->
+      <section id="module-security" class="hidden">
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="card-title">Vault Protection &amp; Auto-Lock</h2>
+            <p style="font-size:13px;color:var(--text-muted);margin-top:0;">
+              PBKDF2-SHA256 (150,000 iterations) + AES-GCM 256-bit encryption via Web Crypto API, with 5-attempt brute-force lockout.
+            </p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
+              <button type="button" onclick="openPasscodeModal('setup')" class="btn btn-primary">Set / Change Passcode</button>
+              <button type="button" onclick="lockVaultNow()" class="btn btn-danger">Lock Vault</button>
+              <select id="autolock-select" onchange="setAutoLockMinutes(this.value)" class="input-field" style="width:auto;">
+                <option value="0">Auto-Lock: Off</option>
+                <option value="1">Auto-Lock: 1 min</option>
+                <option value="5" selected>Auto-Lock: 5 min</option>
+                <option value="15">Auto-Lock: 15 min</option>
+              </select>
+            </div>
+            <div id="security-status-summary" style="font-size:12px;color:var(--text-muted);"></div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <h2 class="card-title" style="margin:0;">Security &amp; Permission Audit Log</h2>
+              <button type="button" onclick="clearAuditLog()" class="btn btn-sm btn-subtle">Clear Log</button>
+            </div>
+            <div id="audit-log-view" class="audit-box"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       PASSCODE SETUP & UNLOCK MODAL
+       ===================================================================== -->
+  <div id="passcode-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2 id="passcode-modal-title" style="margin:0 0 8px 0;font-size:18px;">Set Vault Passcode</h2>
+      <p id="passcode-modal-desc" style="margin:0 0 12px 0;font-size:13px;color:var(--text-muted);"></p>
+      <input id="passcode-input" type="password" placeholder="Enter passcode (4+ chars)" class="input-field" style="margin-bottom:8px;" />
+      <input id="passcode-confirm-input" type="password" placeholder="Confirm passcode (for setup)" class="input-field" style="margin-bottom:10px;" />
+      <div id="passcode-error" style="color:var(--danger);font-size:12px;font-weight:700;margin-bottom:10px;"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+        <button type="button" id="passcode-demo-btn" onclick="continueDemoWithoutLock()" class="btn btn-subtle">Explore Demo First</button>
+        <button type="button" id="passcode-submit-btn" onclick="submitPasscodeModal()" class="btn btn-primary">Unlock / Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       ZERO-TRUST PERMISSION GATEKEEPER MODAL
+       ===================================================================== -->
+  <div id="permission-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="badge badge-high" style="margin-bottom:8px;">PERMISSION REQUIRED</div>
+      <h2 id="permission-title" style="margin:0 0 8px 0;font-size:17px;"></h2>
+      <p id="permission-desc" style="margin:0 0 14px 0;font-size:13px;color:var(--text-muted);line-height:1.45;"></p>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button type="button" onclick="resolvePermission(false)" class="btn btn-danger">Deny</button>
+        <button type="button" onclick="resolvePermission(true)" class="btn btn-accent">Allow Once</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast-banner hidden"></div>
+
+  <script>
+    /* =====================================================================
+       1. STATE, WEB CRYPTO (PBKDF2 150,000 + AES-256-GCM) & INDEXEDDB VAULT
+       ===================================================================== */
+    const STORAGE_KEYS = {
+      vault: 'ag_final_vault_v1',
+      meta: 'ag_final_vault_meta_v1',
+      plainFallback: 'ag_final_plain_state_v1'
+    };
+
+    const IDB_CONFIG = {
+      name: 'AaravGurjarVaultDB',
+      version: 1,
+      storeName: 'vault_files'
+    };
+
+    let vaultKey = null; // Active CryptoKey when unlocked
+    let passcodeMode = 'setup'; // 'setup' | 'unlock'
+    let failedUnlockAttempts = 0;
+    let lockoutUntil = 0;
+    let lastActivityTime = Date.now();
+    let pendingPermissionCallback = null;
+    let reminderFilter = 'all';
+    let idbInstance = null;
+
+    const appState = {
+      autoLockMinutes: 5,
+      pages: [
+        {
+          id: 'p_1',
+          title: 'Page 1',
+          paperStyle: 'ruled',
+          strokes: [],
+          images: [],
+          texts: []
+        }
+      ],
+      activePageIndex: 0,
+      reminders: [
+        {
+          id: 'r_1',
+          title: 'Review AARAV GURJAR tablet notes',
+          date: new Date().toISOString().slice(0, 10),
+          time: '17:00',
+          priority: 'high',
+          notes: 'Check key points and sketches',
+          done: false
+        }
+      ],
+      folders: ['General', 'Study', 'Documents'],
+      fileMeta: [], // Metadata synced with IndexedDB blobs
+      auditLog: []
+    };
+
+    function uid(prefix = 'id') {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function recordAudit(action, granted) {
+      const entry = {
+        time: new Date().toLocaleTimeString(),
+        action,
+        result: granted ? 'ALLOWED' : 'DENIED'
+      };
+      appState.auditLog.unshift(entry);
+      if (appState.auditLog.length > 80) appState.auditLog.pop();
+      renderAuditLog();
+      saveState();
+    }
+
+    // Zero-Trust Permission Gatekeeper
+    function askPermission(actionLabel, description, onAllow) {
+      pendingPermissionCallback = { actionLabel, onAllow };
+      document.getElementById('permission-title').textContent = `Permission: ${actionLabel}`;
+      document.getElementById('permission-desc').textContent = description;
+      document.getElementById('permission-modal').classList.remove('hidden');
+    }
+
+    function resolvePermission(allow) {
+      const pending = pendingPermissionCallback;
+      pendingPermissionCallback = null;
+      document.getElementById('permission-modal').classList.add('hidden');
+      if (!pending) return;
+      recordAudit(pending.actionLabel, allow);
+      if (allow && typeof pending.onAllow === 'function') {
+        try {
+          pending.onAllow();
+        } catch (err) {
+          showToast('Action error: ' + err.message);
+        }
+      } else if (!allow) {
+        showToast('Permission denied.');
+      }
+    }
+
+    // PBKDF2-SHA256 (150,000 iterations) + AES-GCM 256-bit encryption
+    async function deriveAesKey(passcode, saltBytes) {
+      const enc = new TextEncoder();
+      const baseKey = await crypto.subtle.importKey(
+        'raw',
+        enc.encode(passcode),
+        'PBKDF2',
+        false,
+        ['deriveKey']
+      );
+      return crypto.subtle.deriveKey(
+        {
+          name: 'PBKDF2',
+          salt: saltBytes,
+          iterations: 150000,
+          hash: 'SHA-256'
+        },
+        baseKey,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    }
+
+    function bytesToB64(bytes) {
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    async function encryptPayload(key, obj) {
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const encoded = new TextEncoder().encode(JSON.stringify(obj));
+      const cipherBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, encoded);
+      return {
+        iv: bytesToB64(iv),
+        data: bytesToB64(new Uint8Array(cipherBuf))
+      };
+    }
+
+    async function decryptPayload(key, packet) {
+      const iv = b64ToBytes(packet.iv);
+      const data = b64ToBytes(packet.data);
+      const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, data);
+      return JSON.parse(new TextDecoder().decode(plainBuf));
+    }
+
+    async function saveState() {
+      try {
+        if (vaultKey && window.crypto && crypto.subtle) {
+          const encrypted = await encryptPayload(vaultKey, appState);
+          localStorage.setItem(STORAGE_KEYS.vault, JSON.stringify(encrypted));
+        } else {
+          localStorage.setItem(STORAGE_KEYS.plainFallback, JSON.stringify(appState));
+        }
+      } catch (err) {
+        console.warn('Save failed:', err);
+      }
+    }
+
+    // IndexedDB File Vault helpers
+    function openVaultDB() {
+      return new Promise((resolve, reject) => {
+        if (idbInstance) return resolve(idbInstance);
+        if (!('indexedDB' in window)) return reject(new Error('IndexedDB unavailable'));
+        const req = indexedDB.open(IDB_CONFIG.name, IDB_CONFIG.version);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_CONFIG.storeName)) {
+            db.createObjectStore(IDB_CONFIG.storeName, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => {
+          idbInstance = req.result;
+          resolve(idbInstance);
+        };
+        req.onerror = () => reject(req.error || new Error('IndexedDB open error'));
+      });
+    }
+
+    async function idbPutFile(record) {
+      const db = await openVaultDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_CONFIG.storeName, 'readwrite');
+        tx.objectStore(IDB_CONFIG.storeName).put(record);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function idbGetFile(id) {
+      const db = await openVaultDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_CONFIG.storeName, 'readonly');
+        const req = tx.objectStore(IDB_CONFIG.storeName).get(id);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function idbDeleteFile(id) {
+      const db = await openVaultDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_CONFIG.storeName, 'readwrite');
+        tx.objectStore(IDB_CONFIG.storeName).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function openPasscodeModal(mode) {
+      passcodeMode = mode;
+      const modal = document.getElementById('passcode-modal');
+      const title = document.getElementById('passcode-modal-title');
+      const desc = document.getElementById('passcode-modal-desc');
+      const confirmInput = document.getElementById('passcode-confirm-input');
+      const demoBtn = document.getElementById('passcode-demo-btn');
+      document.getElementById('passcode-input').value = '';
+      confirmInput.value = '';
+      document.getElementById('passcode-error').textContent = '';
+
+      if (mode === 'unlock') {
+        title.textContent = 'Unlock AARAV GURJAR Vault';
+        desc.textContent = 'Enter your Master Passcode to decrypt your vault (PBKDF2 150k + AES-256-GCM).';
+        confirmInput.classList.add('hidden');
+        demoBtn.classList.add('hidden');
+      } else {
+        title.textContent = 'Set Master Passcode';
+        desc.textContent = 'Create a passcode (4+ chars) for AES-256-GCM encryption, or tap Explore Demo First.';
+        confirmInput.classList.remove('hidden');
+        demoBtn.classList.remove('hidden');
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function continueDemoWithoutLock() {
+      document.getElementById('passcode-modal').classList.add('hidden');
+      updateSecurityBadges();
+      showToast('Local demo mode active. Set a Master Passcode anytime.');
+    }
+
+    async function submitPasscodeModal() {
+      const errEl = document.getElementById('passcode-error');
+      const pass = document.getElementById('passcode-input').value;
+      const confirmPass = document.getElementById('passcode-confirm-input').value;
+
+      if (Date.now() < lockoutUntil) {
+        const secs = Math.ceil((lockoutUntil - Date.now()) / 1000);
+        errEl.textContent = `Brute-force protection active. Retry in ${secs}s.`;
+        return;
+      }
+
+      if (!pass || pass.length < 4) {
+        errEl.textContent = 'Passcode must be at least 4 characters.';
+        return;
+      }
+
+      try {
+        if (passcodeMode === 'setup') {
+          if (pass !== confirmPass) {
+            errEl.textContent = 'Passcodes do not match.';
+            return;
+          }
+          const salt = crypto.getRandomValues(new Uint8Array(16));
+          vaultKey = await deriveAesKey(pass, salt);
+          localStorage.setItem(STORAGE_KEYS.meta, JSON.stringify({ salt: bytesToB64(salt) }));
+          localStorage.removeItem(STORAGE_KEYS.plainFallback);
+          failedUnlockAttempts = 0;
+          await saveState();
+          document.getElementById('passcode-modal').classList.add('hidden');
+          updateSecurityBadges();
+          showToast('AES-256-GCM Master Passcode enabled.');
+        } else {
+          const metaRaw = localStorage.getItem(STORAGE_KEYS.meta);
+          const vaultRaw = localStorage.getItem(STORAGE_KEYS.vault);
+          if (!metaRaw || !vaultRaw) {
+            errEl.textContent = 'No encrypted vault found.';
+            return;
+          }
+          const meta = JSON.parse(metaRaw);
+          const candidateKey = await deriveAesKey(pass, b64ToBytes(meta.salt));
+          const decrypted = await decryptPayload(candidateKey, JSON.parse(vaultRaw));
+          vaultKey = candidateKey;
+          Object.assign(appState, decrypted);
+          failedUnlockAttempts = 0;
+          document.getElementById('passcode-modal').classList.add('hidden');
+          updateSecurityBadges();
+          refreshAllViews();
+          showToast('Vault unlocked.');
+        }
+      } catch (e) {
+        failedUnlockAttempts += 1;
+        if (failedUnlockAttempts >= 5) {
+          lockoutUntil = Date.now() + 30000;
+          errEl.textContent = '5 failed attempts. Locked for 30 seconds.';
+        } else {
+          errEl.textContent = `Incorrect passcode (${failedUnlockAttempts}/5).`;
+        }
+      }
+    }
+
+    async function lockVaultNow() {
+      await saveState();
+      vaultKey = null;
+      updateSecurityBadges();
+      const hasVault = Boolean(localStorage.getItem(STORAGE_KEYS.vault) && localStorage.getItem(STORAGE_KEYS.meta));
+      if (hasVault) {
+        openPasscodeModal('unlock');
+      } else {
+        showToast('Vault session locked; set a Master Passcode to encrypt at rest.');
+      }
+    }
+
+    function setAutoLockMinutes(val) {
+      appState.autoLockMinutes = Math.max(0, parseInt(val, 10) || 0);
+      saveState();
+      updateSecurityBadges();
+      showToast(appState.autoLockMinutes ? `Auto-lock timer: ${appState.autoLockMinutes} min` : 'Auto-lock disabled');
+    }
+
+    function updateSecurityBadges() {
+      const isOnline = navigator.onLine;
+      const dot = document.getElementById('connection-dot');
+      const label = document.getElementById('connection-label');
+      const vLabel = document.getElementById('vault-label');
+      const hasEncrypted = Boolean(localStorage.getItem(STORAGE_KEYS.vault));
+
+      if (dot) dot.classList.toggle('online', isOnline);
+      if (label) label.textContent = isOnline ? 'Online (AI Optional)' : 'Offline Ready (100% Local)';
+      if (vLabel) {
+        vLabel.textContent = vaultKey
+          ? 'Vault: AES-256 Unlocked'
+          : (hasEncrypted ? 'Vault: Locked' : 'Vault: Demo/Local');
+      }
+      const summary = document.getElementById('security-status-summary');
+      if (summary) {
+        summary.textContent = `Encryption: ${vaultKey ? 'Active AES-256-GCM (PBKDF2 150k)' : (hasEncrypted ? 'Encrypted at rest (Locked)' : 'Local unencrypted demo until passcode set')} • Auto-Lock: ${appState.autoLockMinutes}m`;
+      }
+    }
+
+    function renderAuditLog() {
+      const box = document.getElementById('audit-log-view');
+      if (!box) return;
+      if (!appState.auditLog.length) {
+        box.textContent = 'No permission requests recorded yet.';
+        return;
+      }
+      box.innerHTML = appState.auditLog
+        .map((item) => `<div>[${item.time}] ${escapeHtml(item.action)} -> <strong>${item.result}</strong></div>`)
+        .join('');
+    }
+
+    function clearAuditLog() {
+      appState.auditLog = [];
+      renderAuditLog();
+      saveState();
+    }
+
+    /* =====================================================================
+       2. MODULE NAVIGATION & WHOLE WIDE-OPEN NOTEPAD MODE
+       ===================================================================== */
+    function openModule(modName) {
+      const modules = ['notepad', 'reminders', 'files', 'ai', 'security'];
+      for (const m of modules) {
+        const sec = document.getElementById(`module-${m}`);
+        const nav = document.getElementById(`nav-${m}`);
+        if (sec) sec.classList.toggle('hidden', m !== modName);
+        if (nav) nav.classList.toggle('active', m === modName);
+      }
+
+      const notepadSec = document.getElementById('module-notepad');
+      if (modName === 'notepad') {
+        document.body.classList.add('notepad-wide-mode');
+        notepadSec.classList.add('wide-active');
+        resizeCanvasToStage();
+        renderTextBoxes();
+        redrawNotepad();
+        syncDrawerControls();
+      } else {
+        document.body.classList.remove('notepad-wide-mode');
+        notepadSec.classList.remove('wide-active');
+        toggleNotepadDrawer(false);
+      }
+    }
+
+    function exitWideViewTo(targetModule) {
+      toggleNotepadDrawer(false);
+      openModule(targetModule || 'reminders');
+    }
+
+    function toggleNotepadDrawer(forceOpen) {
+      const drawer = document.getElementById('notepad-drawer');
+      if (!drawer) return;
+      const nextOpen = typeof forceOpen === 'boolean' ? forceOpen : drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !nextOpen);
+      if (nextOpen) {
+        syncDrawerControls();
+        initColorPad();
+        renderMixingWells();
+        renderColorUI();
+      }
+    }
+
+    /* =====================================================================
+       3. WHOLE WIDE-OPEN PEN NOTEPAD ENGINE
+       ===================================================================== */
+    const SIZE_PRESETS = {
+      small: {
+        pen: 2.2,
+        sketch: 2.0,
+        pencil: 2.4,
+        highlighter: 14,
+        eraser: 18,
+        text: 18
+      },
+      medium: {
+        pen: 4.8,
+        sketch: 4.2,
+        pencil: 5.0,
+        highlighter: 24,
+        eraser: 32,
+        text: 26
+      },
+      wide: {
+        pen: 9.5,
+        sketch: 8.5,
+        pencil: 10.0,
+        highlighter: 42,
+        eraser: 56,
+        text: 38
+      }
+    };
+
+    const padState = {
+      tool: 'pen', // pen | sketch | pencil | highlighter | eraser | displace | text | move_pic
+      sizePreset: 'medium', // small | medium | wide
+      color: '#0f172a',
+      highlighterRgba: 'rgba(250, 204, 21, 0.42)',
+      stylusOnly: false, // Defaults to false so pen, touch, and mouse all work smoothly
+      autoShape: false,
+      drawing: false,
+      activePointerId: null,
+      activeStroke: null,
+      undoStack: [],
+      redoStack: [],
+      selectedImageId: null,
+      selectedTextId: null,
+      picDragMode: null, // 'move' | 'resize'
+      picDragOffset: { x: 0, y: 0 },
+      lassoPoints: [],
+      displacePhase: 'idle', // 'idle' | 'lassoing' | 'moving'
+      displacedStrokeIdx: [],
+      displacedImageIds: [],
+      displacedTextIds: [],
+      lastPointer: { x: 0, y: 0 },
+      lastInputType: 'Pen / Touch / Mouse',
+      rafId: null
+    };
+
+    const imgCache = new Map();
+
+    function getCurrentPage() {
+      if (!Array.isArray(appState.pages) || appState.pages.length === 0) {
+        appState.pages = [{ id: uid('p'), title: 'Page 1', paperStyle: 'ruled', strokes: [], images: [], texts: [] }];
+      }
+      if (appState.activePageIndex < 0 || appState.activePageIndex >= appState.pages.length) {
+        appState.activePageIndex = 0;
+      }
+      const p = appState.pages[appState.activePageIndex];
+      if (!p.title) p.title = `Page ${appState.activePageIndex + 1}`;
+      if (!Array.isArray(p.strokes)) p.strokes = [];
+      if (!Array.isArray(p.images)) p.images = [];
+      if (!Array.isArray(p.texts)) p.texts = [];
+      return p;
+    }
+
+    function getToolSize(toolName = padState.tool) {
+      const group = SIZE_PRESETS[padState.sizePreset] || SIZE_PRESETS.medium;
+      return group[toolName] || 4.8;
+    }
+
+    function syncDrawerControls() {
+      const page = getCurrentPage();
+      const ind = document.getElementById('page-indicator');
+      if (ind) ind.textContent = `Page ${appState.activePageIndex + 1} of ${appState.pages.length}`;
+
+      const titleInput = document.getElementById('page-title-input');
+      if (titleInput && document.activeElement !== titleInput) {
+        titleInput.value = page.title || '';
+      }
+
+      document.querySelectorAll('.tool-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-tool') === padState.tool);
+      });
+      document.querySelectorAll('.size-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-size') === padState.sizePreset);
+      });
+
+      const sizeReadout = document.getElementById('size-readout');
+      if (sizeReadout) {
+        sizeReadout.textContent = `${padState.sizePreset.toUpperCase()} (${Math.round(getToolSize())}px)`;
+      }
+
+      const autoBtn = document.getElementById('autoshape-toggle-btn');
+      if (autoBtn) autoBtn.textContent = `Auto Shape: ${padState.autoShape ? 'ON' : 'OFF'}`;
+
+      const stylusBtn = document.getElementById('stylus-toggle-btn');
+      if (stylusBtn) stylusBtn.textContent = `Stylus Only: ${padState.stylusOnly ? 'ON' : 'OFF'}`;
+
+      const paperSel = document.getElementById('paper-select');
+      if (paperSel) paperSel.value = page.paperStyle || 'ruled';
+
+      updateInputIndicator(padState.lastInputType);
+    }
+
+    function onPageTitleChange(val) {
+      const page = getCurrentPage();
+      page.title = val;
+      saveState();
+    }
+
+    function selectTool(tool) {
+      padState.tool = tool;
+      if (tool !== 'move_pic') padState.selectedImageId = null;
+      if (tool !== 'text') padState.selectedTextId = null;
+      if (tool !== 'displace') {
+        padState.lassoPoints = [];
+        padState.displacePhase = 'idle';
+        padState.displacedStrokeIdx = [];
+        padState.displacedImageIds = [];
+        padState.displacedTextIds = [];
+      }
+
+      const canvas = document.getElementById('notepad-canvas');
+      if (canvas) {
+        canvas.style.cursor = (tool === 'displace' || tool === 'move_pic')
+          ? 'grab'
+          : (tool === 'text' ? 'text' : 'crosshair');
+      }
+
+      renderTextBoxes();
+      scheduleRedraw();
+      syncDrawerControls();
+    }
+
+    function selectSizePreset(preset) {
+      if (!SIZE_PRESETS[preset]) return;
+      padState.sizePreset = preset;
+      if (padState.selectedTextId) {
+        const page = getCurrentPage();
+        const tb = page.texts.find((t) => t.id === padState.selectedTextId);
+        if (tb) {
+          tb.fontSize = getToolSize('text');
+          renderTextBoxes();
+          saveState();
+        }
+      }
+      syncDrawerControls();
+      showToast(`Size: ${preset.toUpperCase()}`);
+    }
+
+    function toggleAutoShape() {
+      padState.autoShape = !padState.autoShape;
+      syncDrawerControls();
+      showToast(padState.autoShape ? 'Auto-Correct Shape ON' : 'Auto-Correct Shape OFF');
+    }
+
+    function toggleStylusOnly() {
+      padState.stylusOnly = !padState.stylusOnly;
+      syncDrawerControls();
+      showToast(padState.stylusOnly ? 'Stylus Only ON (pointerType === pen)' : 'Stylus Only OFF (Pen / Touch / Mouse)');
+    }
+
+    function updateInputIndicator(sourceType) {
+      if (sourceType) {
+        const label = sourceType === 'pen' ? 'Pen' : sourceType === 'touch' ? 'Touch' : sourceType === 'mouse' ? 'Mouse' : sourceType;
+        padState.lastInputType = label;
+      }
+      const el = document.getElementById('input-mode-indicator');
+      if (el) {
+        el.textContent = padState.stylusOnly
+          ? `Stylus Only • Active: ${padState.lastInputType}`
+          : `Input: Pen / Touch / Mouse (${padState.lastInputType})`;
+      }
+    }
+
+    function setPaperStyle(style) {
+      const page = getCurrentPage();
+      page.paperStyle = style;
+      scheduleRedraw();
+      saveState();
+    }
+
+    function addNotepadPage() {
+      const nextNum = appState.pages.length + 1;
+      appState.pages.push({
+        id: uid('p'),
+        title: `Page ${nextNum}`,
+        paperStyle: getCurrentPage().paperStyle || 'ruled',
+        strokes: [],
+        images: [],
+        texts: []
+      });
+      appState.activePageIndex = appState.pages.length - 1;
+      padState.undoStack = [];
+      padState.redoStack = [];
+      renderTextBoxes();
+      scheduleRedraw();
+      syncDrawerControls();
+      saveState();
+      showToast(`Added Page ${appState.activePageIndex + 1}`);
+    }
+
+    function prevNotepadPage() {
+      if (appState.activePageIndex > 0) {
+        appState.activePageIndex -= 1;
+        renderTextBoxes();
+        scheduleRedraw();
+        syncDrawerControls();
+      }
+    }
+
+    function nextNotepadPage() {
+      if (appState.activePageIndex < appState.pages.length - 1) {
+        appState.activePageIndex += 1;
+        renderTextBoxes();
+        scheduleRedraw();
+        syncDrawerControls();
+      }
+    }
+
+    function deleteNotepadPage() {
+      if (appState.pages.length <= 1) {
+        clearCurrentPage();
+        return;
+      }
+      appState.pages.splice(appState.activePageIndex, 1);
+      if (appState.activePageIndex >= appState.pages.length) {
+        appState.activePageIndex = appState.pages.length - 1;
+      }
+      renderTextBoxes();
+      scheduleRedraw();
+      syncDrawerControls();
+      saveState();
+      showToast('Page deleted.');
+    }
+
+    function pushUndo() {
+      const page = getCurrentPage();
+      padState.undoStack.push(JSON.stringify({
+        strokes: page.strokes,
+        images: page.images,
+        texts: page.texts
+      }));
+      if (padState.undoStack.length > 35) padState.undoStack.shift();
+      padState.redoStack = [];
+    }
+
+    function undoStroke() {
+      if (!padState.undoStack.length) return showToast('Nothing to undo.');
+      const page = getCurrentPage();
+      padState.redoStack.push(JSON.stringify({
+        strokes: page.strokes,
+        images: page.images,
+        texts: page.texts
+      }));
+      const prev = JSON.parse(padState.undoStack.pop());
+      page.strokes = prev.strokes || [];
+      page.images = prev.images || [];
+      page.texts = prev.texts || [];
+      renderTextBoxes();
+      scheduleRedraw();
+      saveState();
+    }
+
+    function redoStroke() {
+      if (!padState.redoStack.length) return showToast('Nothing to redo.');
+      const page = getCurrentPage();
+      padState.undoStack.push(JSON.stringify({
+        strokes: page.strokes,
+        images: page.images,
+        texts: page.texts
+      }));
+      const next = JSON.parse(padState.redoStack.pop());
+      page.strokes = next.strokes || [];
+      page.images = next.images || [];
+      page.texts = next.texts || [];
+      renderTextBoxes();
+      scheduleRedraw();
+      saveState();
+    }
+
+    function clearCurrentPage() {
+      pushUndo();
+      const page = getCurrentPage();
+      page.strokes = [];
+      page.images = [];
+      page.texts = [];
+      padState.selectedImageId = null;
+      padState.selectedTextId = null;
+      padState.lassoPoints = [];
+      padState.displacePhase = 'idle';
+      renderTextBoxes();
+      scheduleRedraw();
+      saveState();
+      showToast('Page cleared.');
+    }
+
+    function resizeCanvasToStage() {
+      const canvas = document.getElementById('notepad-canvas');
+      const stage = document.getElementById('canvas-stage');
+      if (!canvas || !stage) return;
+      const rect = stage.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(300, Math.floor(rect.width * dpr));
+      const h = Math.max(300, Math.floor(rect.height * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+    }
+
+    function scheduleRedraw() {
+      if (padState.rafId) return;
+      padState.rafId = requestAnimationFrame(() => {
+        padState.rafId = null;
+        redrawNotepad();
+      });
+    }
+
+    function getCanvasPoint(ev) {
+      const canvas = document.getElementById('notepad-canvas');
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / Math.max(1, rect.width);
+      const scaleY = canvas.height / Math.max(1, rect.height);
+      const x = (ev.clientX - rect.left) * scaleX;
+      const y = (ev.clientY - rect.top) * scaleY;
+      const pressure = (ev.pointerType === 'pen' && ev.pressure > 0) ? ev.pressure : 0.55;
+      return { x, y, pressure };
+    }
+
+    function drawPaper(ctx, w, h, style) {
+      ctx.save();
+      ctx.fillStyle = '#fffdf8';
+      ctx.fillRect(0, 0, w, h);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      if (style === 'ruled') {
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1 * dpr;
+        const step = 42 * dpr;
+        for (let y = 72 * dpr; y < h; y += step) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+        ctx.strokeStyle = '#fda4af';
+        ctx.lineWidth = 1.5 * dpr;
+        ctx.beginPath();
+        ctx.moveTo(76 * dpr, 0);
+        ctx.lineTo(76 * dpr, h);
+        ctx.stroke();
+      } else if (style === 'grid') {
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 1 * dpr;
+        const step = 32 * dpr;
+        for (let x = step; x < w; x += step) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, h);
+          ctx.stroke();
+        }
+        for (let y = step; y < h; y += step) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawSingleStroke(ctx, stroke) {
+      const pts = stroke.points;
+      if (!pts || pts.length === 0) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      if (stroke.tool === 'eraser') {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.strokeStyle = 'rgba(0,0,0,1)';
+        ctx.lineWidth = stroke.size * dpr;
+      } else if (stroke.tool === 'highlighter') {
+        ctx.globalCompositeOperation = 'multiply';
+        ctx.strokeStyle = stroke.color || padState.highlighterRgba;
+        ctx.lineWidth = stroke.size * dpr;
+      } else if (stroke.tool === 'sketch') {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = stroke.color || '#0f172a';
+        ctx.globalAlpha = 0.72;
+      } else if (stroke.tool === 'pencil') {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = stroke.color || '#0f172a';
+        ctx.globalAlpha = 0.85;
+      } else {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = stroke.color || '#0f172a';
+      }
+
+      // Quadratic midpoint curve smoothing across points
+      for (let i = 1; i < pts.length; i++) {
+        const p1 = pts[i - 1];
+        const p2 = pts[i];
+        if (stroke.tool !== 'eraser' && stroke.tool !== 'highlighter') {
+          const factor = stroke.tool === 'sketch'
+            ? (0.45 + (p2.pressure || 0.5) * 0.75)
+            : (0.6 + (p2.pressure || 0.5) * 0.8);
+          ctx.lineWidth = Math.max(1, stroke.size * dpr * factor);
+        }
+        ctx.beginPath();
+        if (i === 1) {
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo((p1.x + p2.x) / 2, (p1.y + p2.y) / 2);
+        } else {
+          const prevMidX = (pts[i - 2].x + p1.x) / 2;
+          const prevMidY = (pts[i - 2].y + p1.y) / 2;
+          const midX = (p1.x + p2.x) / 2;
+          const midY = (p1.y + p2.y) / 2;
+          ctx.moveTo(prevMidX, prevMidY);
+          ctx.quadraticCurveTo(p1.x, p1.y, midX, midY);
+        }
+        ctx.stroke();
+      }
+
+      if (pts.length >= 2) {
+        const last = pts[pts.length - 1];
+        const prev = pts[pts.length - 2];
+        if (stroke.tool !== 'eraser' && stroke.tool !== 'highlighter') {
+          const factor = stroke.tool === 'sketch'
+            ? (0.45 + (last.pressure || 0.5) * 0.75)
+            : (0.6 + (last.pressure || 0.5) * 0.8);
+          ctx.lineWidth = Math.max(1, stroke.size * dpr * factor);
+        }
+        ctx.beginPath();
+        ctx.moveTo((prev.x + last.x) / 2, (prev.y + last.y) / 2);
+        ctx.lineTo(last.x, last.y);
+        ctx.stroke();
+      }
+
+      if (pts.length === 1) {
+        const p = pts[0];
+        const r = (stroke.tool === 'eraser' || stroke.tool === 'highlighter')
+          ? (stroke.size * dpr) / 2
+          : Math.max(1.5, (stroke.size * dpr * (0.6 + (p.pressure || 0.5) * 0.8)) / 2);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+        if (stroke.tool === 'eraser') {
+          ctx.fillStyle = 'rgba(0,0,0,1)';
+          ctx.fill();
+        } else {
+          ctx.fillStyle = stroke.color || '#0f172a';
+          ctx.fill();
+        }
+      }
+
+      ctx.restore();
+    }
+
+    function redrawNotepad() {
+      const canvas = document.getElementById('notepad-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const page = getCurrentPage();
+      const w = canvas.width;
+      const h = canvas.height;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      drawPaper(ctx, w, h, page.paperStyle || 'ruled');
+
+      for (const im of page.images) {
+        let cached = imgCache.get(im.dataUrl);
+        if (!cached) {
+          cached = new Image();
+          cached.src = im.dataUrl;
+          cached.onload = () => scheduleRedraw();
+          imgCache.set(im.dataUrl, cached);
+        }
+        if (cached.complete && cached.naturalWidth > 0) {
+          ctx.drawImage(cached, im.x, im.y, im.w, im.h);
+        }
+        if (padState.selectedImageId === im.id && padState.tool === 'move_pic') {
+          ctx.save();
+          ctx.strokeStyle = '#1d4ed8';
+          ctx.lineWidth = 2.5 * dpr;
+          ctx.strokeRect(im.x, im.y, im.w, im.h);
+          ctx.fillStyle = '#1d4ed8';
+          ctx.fillRect(im.x + im.w - 11 * dpr, im.y + im.h - 11 * dpr, 22 * dpr, 22 * dpr);
+          ctx.restore();
+        }
+      }
+
+      for (const st of page.strokes) {
+        drawSingleStroke(ctx, st);
+      }
+
+      if (padState.activeStroke) {
+        drawSingleStroke(ctx, padState.activeStroke);
+      }
+
+      if (padState.lassoPoints.length > 1) {
+        ctx.save();
+        ctx.strokeStyle = '#1d4ed8';
+        ctx.lineWidth = 2 * dpr;
+        ctx.setLineDash([7 * dpr, 5 * dpr]);
+        ctx.beginPath();
+        ctx.moveTo(padState.lassoPoints[0].x, padState.lassoPoints[0].y);
+        for (let i = 1; i < padState.lassoPoints.length; i++) {
+          ctx.lineTo(padState.lassoPoints[i].x, padState.lassoPoints[i].y);
+        }
+        if (padState.displacePhase === 'moving') ctx.closePath();
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    // Auto-Correct Shape Recognition (Line, Arrow, Circle/Ellipse, Rectangle/Square, Triangle)
+    function resamplePoints(pts, count = 64) {
+      if (!pts || pts.length <= 1) return pts ? [...pts] : [];
+      let total = 0;
+      for (let i = 1; i < pts.length; i++) {
+        total += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+      }
+      if (total < 1) return [{ ...pts[0] }];
+      const step = total / (count - 1);
+      const out = [{ ...pts[0] }];
+      let acc = 0;
+      let prev = { ...pts[0] };
+      for (let i = 1; i < pts.length; i++) {
+        let cur = { ...pts[i] };
+        let seg = Math.hypot(cur.x - prev.x, cur.y - prev.y);
+        while (acc + seg >= step && out.length < count - 1) {
+          const t = (step - acc) / Math.max(seg, 1e-6);
+          const nx = prev.x + t * (cur.x - prev.x);
+          const ny = prev.y + t * (cur.y - prev.y);
+          const np = (prev.pressure || 0.5) + t * ((cur.pressure || 0.5) - (prev.pressure || 0.5));
+          const npPt = { x: nx, y: ny, pressure: np };
+          out.push(npPt);
+          prev = npPt;
+          seg = Math.hypot(cur.x - prev.x, cur.y - prev.y);
+          acc = 0;
+        }
+        acc += seg;
+        prev = cur;
+      }
+      out.push({ ...pts[pts.length - 1] });
+      return out;
+    }
+
+    function lineSamples(x1, y1, x2, y2, steps = 24, p = 0.55) {
+      const arr = [];
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        arr.push({ x: x1 + (x2 - x1) * t, y: y1 + (y2 - y1) * t, pressure: p });
+      }
+      return arr;
+    }
+
+    function snapSingleStrokeShape(stroke) {
+      if (!stroke || !stroke.points || stroke.points.length < 6 || stroke.tool === 'eraser') return null;
+      const pts = resamplePoints(stroke.points, 64);
+      const start = pts[0];
+      const end = pts[pts.length - 1];
+
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, arc = 0;
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        if (p.x < minX) minX = p.x;
+        if (p.x > maxX) maxX = p.x;
+        if (p.y < minY) minY = p.y;
+        if (p.y > maxY) maxY = p.y;
+        if (i > 0) arc += Math.hypot(p.x - pts[i - 1].x, p.y - pts[i - 1].y);
+      }
+
+      const w = maxX - minX;
+      const h = maxY - minY;
+      const diag = Math.hypot(w, h);
+      if (diag < 32 || arc < 32) return null;
+
+      const chord = Math.hypot(end.x - start.x, end.y - start.y);
+      const closed = chord <= Math.max(58, diag * 0.28);
+      const p = pts.reduce((a, b) => a + (b.pressure || 0.5), 0) / pts.length;
+
+      // 1. Straight Line
+      if (!closed && chord / Math.max(1, arc) >= 0.89) {
+        let x1 = start.x, y1 = start.y, x2 = end.x, y2 = end.y;
+        const deg = Math.abs(Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI);
+        if (deg < 6 || deg > 174) {
+          y1 = y2 = (y1 + y2) / 2;
+        } else if (Math.abs(deg - 90) < 6) {
+          x1 = x2 = (x1 + x2) / 2;
+        }
+        return { label: 'Line', points: lineSamples(x1, y1, x2, y2, 24, p) };
+      }
+
+      // 2. Arrow
+      const tipIdx = Math.floor(pts.length * 0.74);
+      if (!closed && tipIdx > 8) {
+        const tip = pts[tipIdx];
+        const shaftDist = Math.hypot(tip.x - start.x, tip.y - start.y);
+        if (shaftDist > 50) {
+          const dx = tip.x - start.x, dy = tip.y - start.y;
+          const denom = Math.hypot(dx, dy) || 1;
+          let maxOff = 0;
+          for (let i = tipIdx; i < pts.length; i++) {
+            const d = Math.abs(dy * pts[i].x - dx * pts[i].y + tip.x * start.y - tip.y * start.x) / denom;
+            if (d > maxOff) maxOff = d;
+          }
+          if (maxOff >= 14) {
+            const ang = Math.atan2(tip.y - start.y, tip.x - start.x);
+            const head = Math.min(34, Math.max(18, shaftDist * 0.25));
+            const lx = tip.x - head * Math.cos(ang - Math.PI / 6);
+            const ly = tip.y - head * Math.sin(ang - Math.PI / 6);
+            const rx = tip.x - head * Math.cos(ang + Math.PI / 6);
+            const ry = tip.y - head * Math.sin(ang + Math.PI / 6);
+            return {
+              label: 'Arrow',
+              points: [
+                ...lineSamples(start.x, start.y, tip.x, tip.y, 20, p),
+                ...lineSamples(tip.x, tip.y, lx, ly, 8, p),
+                ...lineSamples(lx, ly, tip.x, tip.y, 4, p),
+                ...lineSamples(tip.x, tip.y, rx, ry, 8, p)
+              ]
+            };
+          }
+        }
+      }
+
+      // 3. Circle / Ellipse vs Rectangle / Square
+      const cx = (minX + maxX) / 2;
+      const cy = (minY + maxY) / 2;
+      const rx = Math.max(12, w / 2);
+      const ry = Math.max(12, h / 2);
+
+      let ellipseErr = 0;
+      let rectErr = 0;
+      for (const pt of pts) {
+        ellipseErr += Math.abs(Math.hypot((pt.x - cx) / rx, (pt.y - cy) / ry) - 1);
+        const edgeDist = Math.min(Math.abs(pt.x - minX), Math.abs(maxX - pt.x), Math.abs(pt.y - minY), Math.abs(maxY - pt.y));
+        rectErr += edgeDist / Math.max(w, h, 1);
+      }
+      ellipseErr /= pts.length;
+      rectErr /= pts.length;
+
+      if (closed && ellipseErr < 0.13 && ellipseErr <= rectErr) {
+        const circular = Math.abs(rx - ry) / Math.max(rx, ry) < 0.16;
+        const r1 = circular ? (rx + ry) / 2 : rx;
+        const r2 = circular ? (rx + ry) / 2 : ry;
+        const ring = [];
+        for (let i = 0; i <= 64; i++) {
+          const th = (i / 64) * Math.PI * 2;
+          ring.push({ x: cx + r1 * Math.cos(th), y: cy + r2 * Math.sin(th), pressure: p });
+        }
+        return { label: circular ? 'Circle' : 'Ellipse', points: ring };
+      }
+
+      if (closed && rectErr < 0.13) {
+        const square = Math.abs(w - h) / Math.max(w, h) < 0.16;
+        const side = Math.max(w, h);
+        const x0 = square ? cx - side / 2 : minX;
+        const y0 = square ? cy - side / 2 : minY;
+        const x1 = square ? cx + side / 2 : maxX;
+        const y1 = square ? cy + side / 2 : maxY;
+        const corners = [
+          { x: x0, y: y0 },
+          { x: x1, y: y0 },
+          { x: x1, y: y1 },
+          { x: x0, y: y1 }
+        ];
+        let poly = [];
+        for (let i = 0; i < 4; i++) {
+          const a = corners[i], b = corners[(i + 1) % 4];
+          poly = poly.concat(lineSamples(a.x, a.y, b.x, b.y, 14, p));
+        }
+        return { label: square ? 'Square' : 'Rectangle', points: poly };
+      }
+
+      // 4. Triangle
+      const win = 4;
+      const corners = [];
+      for (let i = win; i < pts.length - win; i++) {
+        const prev = pts[i - win], cur = pts[i], nxt = pts[i + win];
+        const v1x = prev.x - cur.x, v1y = prev.y - cur.y;
+        const v2x = nxt.x - cur.x, v2y = nxt.y - cur.y;
+        const n1 = Math.hypot(v1x, v1y), n2 = Math.hypot(v2x, v2y);
+        if (n1 < 8 || n2 < 8) continue;
+        const ang = Math.acos(Math.max(-1, Math.min(1, (v1x * v2x + v1y * v2y) / (n1 * n2)))) * 180 / Math.PI;
+        if (ang < 125) {
+          if (corners.every((c) => Math.hypot(c.x - cur.x, c.y - cur.y) > diag * 0.22)) {
+            corners.push({ x: cur.x, y: cur.y });
+          }
+        }
+      }
+      if (closed && corners.length === 3) {
+        let tri = [];
+        for (let i = 0; i < 3; i++) {
+          const a = corners[i], b = corners[(i + 1) % 3];
+          tri = tri.concat(lineSamples(a.x, a.y, b.x, b.y, 18, p));
+        }
+        return { label: 'Triangle', points: tri };
+      }
+
+      return null;
+    }
+
+    // Displace (Lasso + Move)
+    function pointInPoly(pt, poly) {
+      let inside = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const xi = poly[i].x, yi = poly[i].y;
+        const xj = poly[j].x, yj = poly[j].y;
+        const hit = ((yi > pt.y) !== (yj > pt.y)) && (pt.x < (xj - xi) * (pt.y - yi) / ((yj - yi) || 1e-6) + xi);
+        if (hit) inside = !inside;
+      }
+      return inside;
+    }
+
+    function finishLasso() {
+      const page = getCurrentPage();
+      const poly = padState.lassoPoints;
+      if (poly.length < 4) {
+        padState.lassoPoints = [];
+        padState.displacePhase = 'idle';
+        scheduleRedraw();
+        return;
+      }
+
+      const sIdx = [];
+      page.strokes.forEach((st, idx) => {
+        if ((st.points || []).some((pt) => pointInPoly(pt, poly))) sIdx.push(idx);
+      });
+
+      const iIds = [];
+      page.images.forEach((im) => {
+        const pts = [
+          { x: im.x, y: im.y },
+          { x: im.x + im.w, y: im.y },
+          { x: im.x + im.w, y: im.y + im.h },
+          { x: im.x, y: im.y + im.h },
+          { x: im.x + im.w / 2, y: im.y + im.h / 2 }
+        ];
+        if (pts.some((pt) => pointInPoly(pt, poly))) iIds.push(im.id);
+      });
+
+      const tIds = [];
+      const canvas = document.getElementById('notepad-canvas');
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / Math.max(1, rect.width);
+      const scaleY = canvas.height / Math.max(1, rect.height);
+      page.texts.forEach((tb) => {
+        const cx = (tb.x + 40) * scaleX;
+        const cy = (tb.y + 16) * scaleY;
+        if (pointInPoly({ x: cx, y: cy }, poly)) tIds.push(tb.id);
+      });
+
+      if (!sIdx.length && !iIds.length && !tIds.length) {
+        padState.lassoPoints = [];
+        padState.displacePhase = 'idle';
+        scheduleRedraw();
+        showToast('Draw a loop around ink, text, or picture to displace.');
+        return;
+      }
+
+      padState.displacedStrokeIdx = sIdx;
+      padState.displacedImageIds = iIds;
+      padState.displacedTextIds = tIds;
+      padState.displacePhase = 'moving';
+      scheduleRedraw();
+      showToast('Selected! Drag anywhere to displace.');
+    }
+
+    function moveDisplacedBy(dx, dy) {
+      const page = getCurrentPage();
+      const canvas = document.getElementById('notepad-canvas');
+      const rect = canvas.getBoundingClientRect();
+      const cssDx = dx * (rect.width / Math.max(1, canvas.width));
+      const cssDy = dy * (rect.height / Math.max(1, canvas.height));
+
+      for (const idx of padState.displacedStrokeIdx) {
+        const st = page.strokes[idx];
+        if (!st) continue;
+        for (const pt of st.points) {
+          pt.x += dx;
+          pt.y += dy;
+        }
+      }
+      for (const id of padState.displacedImageIds) {
+        const im = page.images.find((x) => x.id === id);
+        if (im) { im.x += dx; im.y += dy; }
+      }
+      for (const id of padState.displacedTextIds) {
+        const tb = page.texts.find((x) => x.id === id);
+        if (tb) { tb.x += cssDx; tb.y += cssDy; }
+      }
+      for (const pt of padState.lassoPoints) {
+        pt.x += dx;
+        pt.y += dy;
+      }
+      if (padState.displacedTextIds.length) renderTextBoxes();
+      scheduleRedraw();
+    }
+
+    // Text Boxes on Canvas with native focusable <textarea>
+    function addTextBoxAtCanvasPt(pt) {
+      const canvas = document.getElementById('notepad-canvas');
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = rect.width / Math.max(1, canvas.width);
+      const scaleY = rect.height / Math.max(1, canvas.height);
+
+      pushUndo();
+      const page = getCurrentPage();
+      const tb = {
+        id: uid('tb'),
+        x: Math.max(10, Math.round(pt.x * scaleX)),
+        y: Math.max(10, Math.round(pt.y * scaleY)),
+        text: '',
+        color: padState.color,
+        fontSize: getToolSize('text')
+      };
+      page.texts.push(tb);
+      padState.selectedTextId = tb.id;
+      renderTextBoxes();
+      saveState();
+
+      requestAnimationFrame(() => {
+        const area = document.querySelector(`[data-tb-id="${tb.id}"] .text-native-area`);
+        if (area) area.focus();
+      });
+    }
+
+    function renderTextBoxes() {
+      const layer = document.getElementById('text-boxes-layer');
+      if (!layer) return;
+      const page = getCurrentPage();
+      layer.innerHTML = '';
+
+      for (const tb of page.texts) {
+        const box = document.createElement('div');
+        box.className = `canvas-text-item ${padState.selectedTextId === tb.id ? 'selected' : ''}`;
+        box.setAttribute('data-tb-id', tb.id);
+        box.style.left = `${tb.x}px`;
+        box.style.top = `${tb.y}px`;
+        box.style.color = tb.color || '#0f172a';
+        box.style.fontSize = `${tb.fontSize || 26}px`;
+
+        const grip = document.createElement('span');
+        grip.className = 'text-move-grip';
+        grip.textContent = 'Move';
+
+        const area = document.createElement('textarea');
+        area.className = 'text-native-area';
+        area.rows = 1;
+        area.value = tb.text || '';
+        area.placeholder = 'Type here...';
+
+        area.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          padState.selectedTextId = tb.id;
+        });
+
+        area.addEventListener('input', () => {
+          tb.text = area.value;
+          saveState();
+        });
+
+        area.addEventListener('blur', () => {
+          tb.text = area.value.trim();
+          if (!tb.text) {
+            page.texts = page.texts.filter((x) => x.id !== tb.id);
+            renderTextBoxes();
+          }
+          saveState();
+        });
+
+        let dragging = false;
+        let sx = 0, sy = 0, ox = tb.x, oy = tb.y;
+
+        grip.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          pushUndo();
+          dragging = true;
+          padState.selectedTextId = tb.id;
+          grip.setPointerCapture(e.pointerId);
+          sx = e.clientX;
+          sy = e.clientY;
+          ox = tb.x;
+          oy = tb.y;
+        });
+
+        grip.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          e.preventDefault();
+          tb.x = Math.max(0, ox + (e.clientX - sx));
+          tb.y = Math.max(0, oy + (e.clientY - sy));
+          box.style.left = `${tb.x}px`;
+          box.style.top = `${tb.y}px`;
+        });
+
+        const stopDrag = (e) => {
+          if (!dragging) return;
+          dragging = false;
+          if (e && grip.hasPointerCapture(e.pointerId)) grip.releasePointerCapture(e.pointerId);
+          saveState();
+        };
+
+        grip.addEventListener('pointerup', stopDrag);
+        grip.addEventListener('pointercancel', stopDrag);
+
+        box.appendChild(grip);
+        box.appendChild(area);
+        layer.appendChild(box);
+      }
+    }
+
+    // Picture Upload (Permission-gated)
+    function triggerImagePick() {
+      document.getElementById('picture-input').click();
+    }
+
+    function onPictureSelected(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      ev.target.value = '';
+      if (!file) return;
+      askPermission('Import Picture', `Allow AARAV GURJAR to place "${file.name}" onto your notepad page?`, () => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.getElementById('notepad-canvas');
+            const maxW = canvas.width * 0.45;
+            const maxH = canvas.height * 0.45;
+            let w = img.naturalWidth || 240;
+            let h = img.naturalHeight || 180;
+            const ratio = Math.min(1, maxW / w, maxH / h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+
+            pushUndo();
+            const page = getCurrentPage();
+            const pic = {
+              id: uid('pic'),
+              dataUrl: reader.result,
+              x: Math.round((canvas.width - w) / 2),
+              y: Math.round((canvas.height - h) / 2),
+              w,
+              h
+            };
+            imgCache.set(pic.dataUrl, img);
+            page.images.push(pic);
+            padState.selectedImageId = pic.id;
+            selectTool('move_pic');
+            scheduleRedraw();
+            saveState();
+            showToast('Picture added. Drag to move or drag corner handle to resize.');
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Export PNG (Permission-gated)
+    function requestExportPng() {
+      askPermission('Export PNG', 'Export the active notepad page as a PNG image file?', () => {
+        const canvas = document.getElementById('notepad-canvas');
+        const link = document.createElement('a');
+        link.download = `aarav-gurjar-page-${appState.activePageIndex + 1}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('PNG exported.');
+      });
+    }
+
+    // Smooth Pointer, Stylus, Touch & Mouse Handling
+    function initNotepadCanvas() {
+      const canvas = document.getElementById('notepad-canvas');
+      if (!canvas) return;
+
+      canvas.addEventListener('touchstart', (ev) => {
+        if (ev.cancelable) ev.preventDefault();
+      }, { passive: false });
+
+      canvas.addEventListener('touchmove', (ev) => {
+        if (ev.cancelable) ev.preventDefault();
+      }, { passive: false });
+
+      canvas.addEventListener('contextmenu', (ev) => {
+        ev.preventDefault();
+      });
+
+      if (canvas.dataset.ready) return;
+      canvas.dataset.ready = '1';
+
+      const handleStart = (ev) => {
+        lastActivityTime = Date.now();
+        const pType = ev.pointerType || 'mouse';
+        if (padState.stylusOnly && pType !== 'pen') return;
+        if (pType === 'mouse' && typeof ev.button === 'number' && ev.button !== 0) return;
+
+        if (ev.cancelable) ev.preventDefault();
+        padState.activePointerId = ev.pointerId ?? 'default';
+        updateInputIndicator(pType);
+
+        if (typeof canvas.setPointerCapture === 'function' && typeof ev.pointerId === 'number') {
+          try { canvas.setPointerCapture(ev.pointerId); } catch (_) {}
+        }
+
+        const pt = getCanvasPoint(ev);
+        const page = getCurrentPage();
+
+        if (padState.tool === 'text') {
+          addTextBoxAtCanvasPt(pt);
+          return;
+        }
+
+        if (padState.tool === 'move_pic') {
+          if (padState.selectedImageId) {
+            const sel = page.images.find((im) => im.id === padState.selectedImageId);
+            if (sel) {
+              if (Math.hypot(pt.x - (sel.x + sel.w), pt.y - (sel.y + sel.h)) <= 28) {
+                pushUndo();
+                padState.picDragMode = 'resize';
+                return;
+              }
+              if (pt.x >= sel.x && pt.x <= sel.x + sel.w && pt.y >= sel.y && pt.y <= sel.y + sel.h) {
+                pushUndo();
+                padState.picDragMode = 'move';
+                padState.picDragOffset = { x: pt.x - sel.x, y: pt.y - sel.y };
+                return;
+              }
+            }
+          }
+          for (let i = page.images.length - 1; i >= 0; i--) {
+            const im = page.images[i];
+            if (pt.x >= im.x && pt.x <= im.x + im.w && pt.y >= im.y && pt.y <= im.y + im.h) {
+              pushUndo();
+              padState.selectedImageId = im.id;
+              padState.picDragMode = 'move';
+              padState.picDragOffset = { x: pt.x - im.x, y: pt.y - im.y };
+              scheduleRedraw();
+              return;
+            }
+          }
+          padState.selectedImageId = null;
+          scheduleRedraw();
+          return;
+        }
+
+        if (padState.tool === 'displace') {
+          if (padState.displacePhase === 'moving') {
+            pushUndo();
+            padState.drawing = true;
+            padState.lastPointer = pt;
+            return;
+          }
+          padState.drawing = true;
+          padState.displacePhase = 'lassoing';
+          padState.lassoPoints = [pt];
+          scheduleRedraw();
+          return;
+        }
+
+        pushUndo();
+        padState.drawing = true;
+        padState.activeStroke = {
+          tool: padState.tool,
+          color: padState.tool === 'highlighter' ? padState.highlighterRgba : padState.color,
+          size: getToolSize(padState.tool),
+          points: [pt]
+        };
+        scheduleRedraw();
+      };
+
+      const handleMove = (ev) => {
+        const pType = ev.pointerType || 'mouse';
+        if (padState.stylusOnly && pType !== 'pen') return;
+        if (padState.drawing && padState.activePointerId !== null && typeof ev.pointerId === 'number' && ev.pointerId !== padState.activePointerId) {
+          return;
+        }
+
+        const pt = getCanvasPoint(ev);
+        const page = getCurrentPage();
+
+        if (padState.tool === 'move_pic' && padState.picDragMode && padState.selectedImageId) {
+          if (ev.cancelable) ev.preventDefault();
+          const sel = page.images.find((im) => im.id === padState.selectedImageId);
+          if (!sel) return;
+          if (padState.picDragMode === 'move') {
+            sel.x = pt.x - padState.picDragOffset.x;
+            sel.y = pt.y - padState.picDragOffset.y;
+          } else if (padState.picDragMode === 'resize') {
+            sel.w = Math.max(50, pt.x - sel.x);
+            sel.h = Math.max(40, pt.y - sel.y);
+          }
+          scheduleRedraw();
+          return;
+        }
+
+        if (!padState.drawing) return;
+        if (ev.cancelable) ev.preventDefault();
+
+        if (padState.tool === 'displace') {
+          if (padState.displacePhase === 'moving') {
+            const dx = pt.x - padState.lastPointer.x;
+            const dy = pt.y - padState.lastPointer.y;
+            padState.lastPointer = pt;
+            moveDisplacedBy(dx, dy);
+          } else if (padState.displacePhase === 'lassoing') {
+            padState.lassoPoints.push(pt);
+            scheduleRedraw();
+          }
+          return;
+        }
+
+        if (!padState.activeStroke) return;
+        const events = typeof ev.getCoalescedEvents === 'function' ? ev.getCoalescedEvents() : [ev];
+        const sampleList = events.length > 0 ? events : [ev];
+        for (const cEv of sampleList) {
+          const cPt = getCanvasPoint(cEv);
+          const last = padState.activeStroke.points[padState.activeStroke.points.length - 1];
+          if (!last || Math.hypot(cPt.x - last.x, cPt.y - last.y) >= 1) {
+            padState.activeStroke.points.push(cPt);
+          }
+        }
+        scheduleRedraw();
+      };
+
+      const finishPointer = (ev) => {
+        if (padState.drawing && padState.activePointerId !== null && ev && typeof ev.pointerId === 'number' && ev.pointerId !== padState.activePointerId) {
+          return;
+        }
+        if (ev && typeof canvas.hasPointerCapture === 'function' && typeof ev.pointerId === 'number' && canvas.hasPointerCapture(ev.pointerId)) {
+          try { canvas.releasePointerCapture(ev.pointerId); } catch (_) {}
+        }
+        padState.activePointerId = null;
+        const page = getCurrentPage();
+
+        if (padState.tool === 'move_pic' && padState.picDragMode) {
+          padState.picDragMode = null;
+          saveState();
+          return;
+        }
+
+        if (padState.tool === 'displace' && padState.drawing) {
+          padState.drawing = false;
+          if (padState.displacePhase === 'lassoing') {
+            finishLasso();
+          } else if (padState.displacePhase === 'moving') {
+            padState.lassoPoints = [];
+            padState.displacePhase = 'idle';
+            padState.displacedStrokeIdx = [];
+            padState.displacedImageIds = [];
+            padState.displacedTextIds = [];
+            scheduleRedraw();
+            saveState();
+            showToast('Displaced.');
+          }
+          return;
+        }
+
+        if (!padState.drawing) return;
+        padState.drawing = false;
+
+        if (padState.activeStroke && padState.activeStroke.points.length > 0) {
+          let stroke = padState.activeStroke;
+          if (padState.autoShape) {
+            const snapped = snapSingleStrokeShape(stroke);
+            if (snapped) {
+              stroke = { ...stroke, points: snapped.points };
+              showToast(`Snapped: ${snapped.label}`);
+            }
+          }
+          page.strokes.push(stroke);
+          padState.activeStroke = null;
+          scheduleRedraw();
+          saveState();
+        }
+      };
+
+      canvas.addEventListener('pointerdown', handleStart);
+      canvas.addEventListener('pointermove', handleMove);
+      canvas.addEventListener('pointerup', finishPointer);
+      canvas.addEventListener('pointercancel', finishPointer);
+      canvas.addEventListener('pointerleave', (ev) => {
+        if (padState.drawing) finishPointer(ev);
+      });
+
+      window.addEventListener('resize', () => {
+        if (!document.getElementById('module-notepad').classList.contains('hidden')) {
+          resizeCanvasToStage();
+          renderTextBoxes();
+          redrawNotepad();
+        }
+      });
+    }
+
+    /* =====================================================================
+       4. COLOR PICKER & PIGMENT (RYB) / LIGHT (RGB) MIXING STUDIO
+       ===================================================================== */
+    const colorStudio = {
+      hue: 220,
+      sat: 85,
+      light: 53,
+      hex: '#0f172a',
+      mixMode: 'pigment',
+      selectedWell: 0,
+      wells: ['#dc2626', '#eab308', '#2563eb', '#0f172a', '#ffffff', '#0d9488', '#9333ea', '#f97316']
+    };
+
+    function hslToRgb(h, s, l) {
+      s /= 100; l /= 100;
+      const c = (1 - Math.abs(2 * l - 1)) * s;
+      const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+      const m = l - c / 2;
+      let r1 = 0, g1 = 0, b1 = 0;
+      if (h < 60) { r1 = c; g1 = x; }
+      else if (h < 120) { r1 = x; g1 = c; }
+      else if (h < 180) { g1 = c; b1 = x; }
+      else if (h < 240) { g1 = x; b1 = c; }
+      else if (h < 300) { r1 = x; b1 = c; }
+      else { r1 = c; b1 = x; }
+      return {
+        r: Math.round((r1 + m) * 255),
+        g: Math.round((g1 + m) * 255),
+        b: Math.round((b1 + m) * 255)
+      };
+    }
+
+    function rgbToHex(r, g, b) {
+      const clamp = (n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0');
+      return `#${clamp(r)}${clamp(g)}${clamp(b)}`;
+    }
+
+    function hexToRgb(hex) {
+      const clean = String(hex || '').replace('#', '').trim();
+      if (!/^[0-9a-fA-F]{6}$/.test(clean)) return { r: 15, g: 23, b: 42 };
+      return {
+        r: parseInt(clean.slice(0, 2), 16),
+        g: parseInt(clean.slice(2, 4), 16),
+        b: parseInt(clean.slice(4, 6), 16)
+      };
+    }
+
+    function rgbToHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0;
+      const l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+        else if (max === g) h = ((b - r) / d + 2) * 60;
+        else h = ((r - g) / d + 4) * 60;
+      }
+      return { h: Math.round(h), s: Math.round(s * 100), l: Math.round(l * 100) };
+    }
+
+    function blendColors(hexA, hexB, ratio, mode) {
+      const t = Math.max(0.05, Math.min(0.95, Number(ratio) || 0.5));
+      const a = hexToRgb(hexA);
+      const b = hexToRgb(hexB);
+      if (mode === 'light') {
+        return rgbToHex(
+          (1 - t) * a.r + t * b.r,
+          (1 - t) * a.g + t * b.g,
+          (1 - t) * a.b + t * b.b
+        );
+      }
+      const toRyb = ({ r, g, b: bl }) => {
+        let rr = r / 255, gg = g / 255, bb = bl / 255;
+        const w = Math.min(rr, gg, bb);
+        rr -= w; gg -= w; bb -= w;
+        const y = Math.min(rr, gg);
+        rr -= y; gg -= y;
+        if (bb > 0 && gg > 0) { bb /= 2; gg /= 2; }
+        y += gg; bb += gg;
+        return { r: rr + w, y: y + w, b: bb + w };
+      };
+      const fromRyb = ({ r, y, b: bl }) => {
+        let rr = r, yy = y, bb = bl;
+        const w = Math.min(rr, yy, bb);
+        rr -= w; yy -= w; bb -= w;
+        const g = Math.min(yy, bb);
+        yy -= g; bb -= g;
+        if (bb > 0 && g > 0) { bb *= 2; g *= 2; }
+        rr += yy; gg = g + yy;
+        return { r: (rr + w) * 255, g: (gg + w) * 255, b: (bb + w) * 255 };
+      };
+      const ra = toRyb(a), rb = toRyb(b);
+      const out = fromRyb({
+        r: (1 - t) * ra.r + t * rb.r,
+        y: (1 - t) * ra.y + t * rb.y,
+        b: (1 - t) * ra.b + t * rb.b
+      });
+      return rgbToHex(out.r, out.g, out.b);
+    }
+
+    function initColorPad() {
+      const pad = document.getElementById('sl-pad');
+      if (!pad || pad.dataset.ready) return;
+      pad.dataset.ready = '1';
+      let active = false;
+
+      const updatePad = (ev) => {
+        const rect = pad.getBoundingClientRect();
+        const x = Math.max(0, Math.min(1, (ev.clientX - rect.left) / Math.max(1, rect.width)));
+        const y = Math.max(0, Math.min(1, (ev.clientY - rect.top) / Math.max(1, rect.height)));
+        colorStudio.sat = Math.round(x * 100);
+        colorStudio.light = Math.round((1 - y) * 100);
+        const rgb = hslToRgb(colorStudio.hue, colorStudio.sat, colorStudio.light);
+        colorStudio.hex = rgbToHex(rgb.r, rgb.g, rgb.b);
+        renderColorUI();
+      };
+
+      pad.addEventListener('pointerdown', (ev) => {
+        ev.preventDefault();
+        active = true;
+        pad.setPointerCapture(ev.pointerId);
+        updatePad(ev);
+      });
+      pad.addEventListener('pointermove', (ev) => {
+        if (active) updatePad(ev);
+      });
+      const stop = (ev) => {
+        active = false;
+        if (ev && pad.hasPointerCapture(ev.pointerId)) pad.releasePointerCapture(ev.pointerId);
+      };
+      pad.addEventListener('pointerup', stop);
+      pad.addEventListener('pointercancel', stop);
+    }
+
+    function onHueInput(val) {
+      colorStudio.hue = parseInt(val, 10) || 0;
+      const rgb = hslToRgb(colorStudio.hue, colorStudio.sat, colorStudio.light);
+      colorStudio.hex = rgbToHex(rgb.r, rgb.g, rgb.b);
+      renderColorUI();
+    }
+
+    function onHexInput(val) {
+      let clean = String(val || '').trim();
+      if (!clean.startsWith('#')) clean = '#' + clean;
+      if (/^#[0-9a-fA-F]{6}$/.test(clean)) {
+        colorStudio.hex = clean.toLowerCase();
+        const rgb = hexToRgb(colorStudio.hex);
+        const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+        colorStudio.hue = hsl.h;
+        colorStudio.sat = hsl.s;
+        colorStudio.light = hsl.l;
+      }
+      renderColorUI();
+    }
+
+    function setMixMode(mode) {
+      colorStudio.mixMode = mode === 'light' ? 'light' : 'pigment';
+      document.getElementById('mode-pigment-btn').className = colorStudio.mixMode === 'pigment' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-subtle';
+      document.getElementById('mode-light-btn').className = colorStudio.mixMode === 'light' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-subtle';
+      showToast(colorStudio.mixMode === 'pigment' ? 'Pigment (RYB) mixing mode' : 'Light (RGB) mixing mode');
+    }
+
+    function renderColorUI() {
+      const pad = document.getElementById('sl-pad');
+      const marker = document.getElementById('sl-marker');
+      const hueEl = document.getElementById('hue-slider');
+      const chip = document.getElementById('active-color-chip');
+      const hexInput = document.getElementById('hex-input');
+      const rgbLabel = document.getElementById('rgb-readout');
+      if (!pad) return;
+
+      const pure = hslToRgb(colorStudio.hue, 100, 50);
+      pad.style.background = `linear-gradient(to top, #000000, transparent, #ffffff), linear-gradient(to right, #808080, ${rgbToHex(pure.r, pure.g, pure.b)})`;
+      if (marker) {
+        marker.style.left = `${colorStudio.sat}%`;
+        marker.style.top = `${100 - colorStudio.light}%`;
+        marker.style.backgroundColor = colorStudio.hex;
+      }
+      if (hueEl) hueEl.value = String(colorStudio.hue);
+      if (chip) chip.style.backgroundColor = colorStudio.hex;
+      if (hexInput && document.activeElement !== hexInput) hexInput.value = colorStudio.hex;
+      if (rgbLabel) {
+        const rgb = hexToRgb(colorStudio.hex);
+        rgbLabel.textContent = `RGB(${rgb.r}, ${rgb.g}, ${rgb.b})`;
+      }
+    }
+
+    function renderMixingWells() {
+      const box = document.getElementById('mixing-wells');
+      if (!box) return;
+      box.innerHTML = colorStudio.wells
+        .map((hex, i) => `
+          <button type="button" onclick="tapWell(${i})" class="well-btn ${i === colorStudio.selectedWell ? 'selected' : ''}" style="background:${hex};">
+            W${i + 1}
+          </button>
+        `)
+        .join('');
+    }
+
+    function tapWell(idx) {
+      const ratio = parseFloat(document.getElementById('blend-ratio-select').value || '0.5');
+      if (colorStudio.selectedWell === idx) {
+        colorStudio.wells[idx] = blendColors(colorStudio.wells[idx], colorStudio.hex, ratio, colorStudio.mixMode);
+      } else {
+        const prev = colorStudio.wells[colorStudio.selectedWell];
+        colorStudio.wells[idx] = blendColors(colorStudio.wells[idx], prev, ratio, colorStudio.mixMode);
+        colorStudio.selectedWell = idx;
+      }
+      colorStudio.hex = colorStudio.wells[idx];
+      const rgb = hexToRgb(colorStudio.hex);
+      const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+      colorStudio.hue = hsl.h;
+      colorStudio.sat = hsl.s;
+      colorStudio.light = hsl.l;
+      renderMixingWells();
+      renderColorUI();
+      applyPickerColor();
+    }
+
+    function blendIntoSelectedWell() {
+      const ratio = parseFloat(document.getElementById('blend-ratio-select').value || '0.5');
+      const idx = colorStudio.selectedWell;
+      colorStudio.wells[idx] = blendColors(colorStudio.wells[idx], colorStudio.hex, ratio, colorStudio.mixMode);
+      colorStudio.hex = colorStudio.wells[idx];
+      renderMixingWells();
+      renderColorUI();
+      showToast(`Blended into W${idx + 1}`);
+    }
+
+    function pickSelectedWell() {
+      colorStudio.hex = colorStudio.wells[colorStudio.selectedWell];
+      renderColorUI();
+      applyPickerColor();
+    }
+
+    function resetWells() {
+      colorStudio.wells = ['#dc2626', '#eab308', '#2563eb', '#0f172a', '#ffffff', '#0d9488', '#9333ea', '#f97316'];
+      colorStudio.selectedWell = 0;
+      renderMixingWells();
+      showToast('Mixing wells reset.');
+    }
+
+    function applyPickerColor() {
+      padState.color = colorStudio.hex;
+      const rgb = hexToRgb(colorStudio.hex);
+      padState.highlighterRgba = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.42)`;
+      if (padState.tool === 'eraser' || padState.tool === 'displace' || padState.tool === 'move_pic') {
+        selectTool('pen');
+      }
+      if (padState.selectedTextId) {
+        const tb = getCurrentPage().texts.find((t) => t.id === padState.selectedTextId);
+        if (tb) {
+          tb.color = colorStudio.hex;
+          renderTextBoxes();
+          saveState();
+        }
+      }
+      showToast(`Color: ${colorStudio.hex.toUpperCase()}`);
+    }
+
+    /* =====================================================================
+       5. REMINDERS, INDEXEDDB FILE FOLDER VAULT & AI COACH
+       ===================================================================== */
+    function addReminderItem() {
+      const titleEl = document.getElementById('reminder-title-input');
+      const title = titleEl.value.trim();
+      if (!title) return showToast('Enter a reminder title.');
+      appState.reminders.unshift({
+        id: uid('rem'),
+        title,
+        date: document.getElementById('reminder-date-input').value || new Date().toISOString().slice(0, 10),
+        time: document.getElementById('reminder-time-input').value || '17:00',
+        priority: document.getElementById('reminder-priority-input').value || 'normal',
+        notes: document.getElementById('reminder-notes-input').value.trim(),
+        done: false
+      });
+      titleEl.value = '';
+      document.getElementById('reminder-notes-input').value = '';
+      renderReminders();
+      saveState();
+      showToast('Reminder added.');
+    }
+
+    function toggleReminderDone(id) {
+      const item = appState.reminders.find((r) => r.id === id);
+      if (item) {
+        item.done = !item.done;
+        renderReminders();
+        saveState();
+      }
+    }
+
+    function deleteReminderItem(id) {
+      appState.reminders = appState.reminders.filter((r) => r.id !== id);
+      renderReminders();
+      saveState();
+    }
+
+    function setReminderFilter(f) {
+      reminderFilter = f;
+      renderReminders();
+    }
+
+    function requestAlertPermissionAndNotify() {
+      const openCount = appState.reminders.filter((r) => !r.done).length;
+      askPermission(
+        'Reminder Notification',
+        `Allow AARAV GURJAR to show a notification for ${openCount} open reminder(s)?`,
+        () => {
+          if ('Notification' in window && Notification.permission === 'default') {
+            Notification.requestPermission().catch(() => {});
+          }
+          if ('Notification' in window && Notification.permission === 'granted') {
+            new Notification('AARAV GURJAR Reminder', { body: `You have ${openCount} open reminder(s).` });
+          }
+          showToast(`Notification triggered: ${openCount} open reminder(s).`);
+        }
+      );
+    }
+
+    function renderReminders() {
+      const list = document.getElementById('reminders-list');
+      if (!list) return;
+      const items = appState.reminders.filter((r) => {
+        if (reminderFilter === 'open') return !r.done;
+        if (reminderFilter === 'done') return r.done;
+        return true;
+      });
+      if (!items.length) {
+        list.innerHTML = '<div style="font-size:13px;color:var(--text-muted);">No reminders in this view.</div>';
+        return;
+      }
+      list.innerHTML = items
+        .map((r) => `
+          <div class="list-item">
+            <div style="display:flex;align-items:flex-start;gap:10px;min-width:0;">
+              <input type="checkbox" ${r.done ? 'checked' : ''} onchange="toggleReminderDone('${r.id}')" style="margin-top:3px;" />
+              <div style="min-width:0;">
+                <div style="font-weight:700;font-size:14px;${r.done ? 'text-decoration:line-through;opacity:0.6;' : ''}">${escapeHtml(r.title)}</div>
+                <div style="font-size:11px;color:var(--text-muted);">${escapeHtml(r.date || '')} ${escapeHtml(r.time || '')} • <span class="badge ${r.priority === 'high' ? 'badge-high' : ''}">${r.priority}</span></div>
+                ${r.notes ? `<div style="font-size:12px;color:var(--text-muted);margin-top:3px;">${escapeHtml(r.notes)}</div>` : ''}
+              </div>
+            </div>
+            <button type="button" onclick="deleteReminderItem('${r.id}')" class="btn btn-sm btn-danger">Delete</button>
+          </div>
+        `)
+        .join('');
+    }
+
+    function createFolderItem() {
+      const input = document.getElementById('new-folder-input');
+      const name = input.value.trim();
+      if (!name) return showToast('Enter a folder name.');
+      if (!appState.folders.includes(name)) {
+        appState.folders.push(name);
+        renderFoldersAndFiles();
+        saveState();
+        showToast(`Folder "${name}" created.`);
+      }
+      input.value = '';
+    }
+
+    function triggerVaultFilePick() {
+      document.getElementById('vault-file-input').click();
+    }
+
+    function onVaultFileSelected(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      ev.target.value = '';
+      if (!file) return;
+      const folder = document.getElementById('active-folder-select').value || 'General';
+      askPermission('Import File to Vault', `Allow AARAV GURJAR to store "${file.name}" in IndexedDB folder "${folder}"?`, async () => {
+        try {
+          const id = uid('vfile');
+          const buffer = await file.arrayBuffer();
+          await idbPutFile({
+            id,
+            name: file.name,
+            type: file.type || 'application/octet-stream',
+            size: file.size,
+            folder,
+            data: buffer
+          });
+          appState.fileMeta.unshift({
+            id,
+            name: file.name,
+            type: file.type || 'application/octet-stream',
+            size: file.size,
+            folder
+          });
+          renderFilesList();
+          await saveState();
+          showToast(`Stored "${file.name}" in ${folder}.`);
+        } catch (err) {
+          showToast('Vault storage error: ' + err.message);
+        }
+      });
+    }
+
+    async function previewVaultFile(id) {
+      const meta = appState.fileMeta.find((x) => x.id === id);
+      if (!meta) return;
+      try {
+        const rec = await idbGetFile(id);
+        if (!rec) return showToast('File binary not found in IndexedDB.');
+        const blob = new Blob([rec.data], { type: rec.type || 'application/octet-stream' });
+        const url = URL.createObjectURL(blob);
+        const box = document.getElementById('file-preview-box');
+        const title = document.getElementById('preview-file-title');
+        const content = document.getElementById('preview-file-content');
+        box.classList.remove('hidden');
+        title.textContent = rec.name;
+
+        if ((rec.type || '').startsWith('image/')) {
+          content.innerHTML = `<img src="${url}" alt="${escapeHtml(rec.name)}" style="max-width:100%;border-radius:8px;" />`;
+        } else if (rec.type === 'application/pdf') {
+          content.innerHTML = `<iframe src="${url}" style="width:100%;height:200px;border:1px solid var(--border);border-radius:8px;"></iframe>`;
+        } else if ((rec.type || '').startsWith('text/')) {
+          const txt = await blob.text();
+          content.textContent = txt.slice(0, 4000);
+        } else {
+          content.textContent = `IndexedDB file (${Math.max(1, Math.round(rec.size / 1024))} KB) in folder "${rec.folder}". Use Download to export.`;
+        }
+      } catch (err) {
+        showToast('Preview failed: ' + err.message);
+      }
+    }
+
+    function closeFilePreview() {
+      document.getElementById('file-preview-box').classList.add('hidden');
+    }
+
+    function downloadVaultFile(id) {
+      const meta = appState.fileMeta.find((x) => x.id === id);
+      if (!meta) return;
+      askPermission('Export Vault File', `Allow downloading "${meta.name}" from your vault?`, async () => {
+        try {
+          const rec = await idbGetFile(id);
+          if (!rec) return showToast('File missing in vault.');
+          const blob = new Blob([rec.data], { type: rec.type || 'application/octet-stream' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = rec.name;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          showToast(`Exported ${rec.name}`);
+        } catch (err) {
+          showToast('Export error: ' + err.message);
+        }
+      });
+    }
+
+    async function deleteVaultFile(id) {
+      appState.fileMeta = appState.fileMeta.filter((x) => x.id !== id);
+      closeFilePreview();
+      try {
+        await idbDeleteFile(id);
+      } catch (_) {}
+      renderFilesList();
+      saveState();
+    }
+
+    function renderFoldersAndFiles() {
+      const sel = document.getElementById('active-folder-select');
+      if (sel) {
+        const prev = sel.value;
+        sel.innerHTML = appState.folders.map((f) => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join('');
+        if (prev && appState.folders.includes(prev)) sel.value = prev;
+      }
+      renderFilesList();
+    }
+
+    function renderFilesList() {
+      const list = document.getElementById('files-list');
+      const folder = document.getElementById('active-folder-select')?.value || 'General';
+      if (!list) return;
+      const items = (appState.fileMeta || []).filter((f) => f.folder === folder);
+      if (!items.length) {
+        list.innerHTML = `<div style="font-size:13px;color:var(--text-muted);">No files in "${escapeHtml(folder)}".</div>`;
+        return;
+      }
+      list.innerHTML = items
+        .map((f) => `
+          <div class="list-item">
+            <div style="min-width:0;">
+              <div style="font-weight:700;font-size:13px;">${escapeHtml(f.name)}</div>
+              <div style="font-size:11px;color:var(--text-muted);">${Math.max(1, Math.round(f.size / 1024))} KB</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" onclick="previewVaultFile('${f.id}')" class="btn btn-sm btn-subtle">Preview</button>
+              <button type="button" onclick="downloadVaultFile('${f.id}')" class="btn btn-sm btn-accent">Download</button>
+              <button type="button" onclick="deleteVaultFile('${f.id}')" class="btn btn-sm btn-danger">Del</button>
+            </div>
+          </div>
+        `)
+        .join('');
+    }
+
+    // Offline AI Coach + Permission-Gated Online Gemini
+    function generateOfflineCoachPlan() {
+      const focus = document.getElementById('ai-focus-input').value.trim();
+      const openTasks = appState.reminders.filter((r) => !r.done);
+      const highTasks = openTasks.filter((r) => r.priority === 'high');
+      const strokeCount = appState.pages.reduce((sum, p) => sum + (p.strokes?.length || 0), 0);
+      const textCount = appState.pages.reduce((sum, p) => sum + (p.texts?.length || 0), 0);
+
+      const lines = [];
+      lines.push('AARAV GURJAR Offline AI Action Plan:');
+      if (focus) lines.push(`• Focus Target: ${focus}`);
+
+      if (highTasks.length > 0) {
+        lines.push(`• Step 1 (High Priority): Complete "${highTasks[0].title}" (${highTasks[0].date || ''} ${highTasks[0].time || ''}).`);
+      } else if (openTasks.length > 0) {
+        lines.push(`• Step 1 (Next Reminder): Work on "${openTasks[0].title}" (${openTasks[0].date || ''} ${openTasks[0].time || ''}).`);
+      } else {
+        lines.push('• Step 1: No open reminders—add a task or review your handwritten pages.');
+      }
+
+      lines.push(`• Step 2 (Notepad): ${appState.pages.length} page(s), ${strokeCount} strokes, ${textCount} text notes.`);
+      lines.push(`• Step 3 (IndexedDB Vault): ${(appState.fileMeta || []).length} file(s) across ${appState.folders.length} folder(s).`);
+
+      document.getElementById('offline-coach-output').textContent = lines.join('\n');
+    }
+
+    function requestOnlineGemini() {
+      const apiKey = document.getElementById('gemini-key-input').value.trim();
+      const prompt = document.getElementById('gemini-prompt-input').value.trim();
+      if (!navigator.onLine) {
+        return showToast('Offline mode active. Use the Offline AI Coach on the left.');
+      }
+      if (!apiKey) {
+        return showToast('Enter a Gemini API Key first.');
+      }
+      if (!prompt) {
+        return showToast('Enter a prompt first.');
+      }
+
+      askPermission(
+        'Send Data to Online Gemini AI',
+        'Transmit your prompt over the internet to Google Gemini API?',
+        async () => {
+          const out = document.getElementById('online-ai-output');
+          out.textContent = 'Contacting Gemini...';
+          try {
+            const resp = await fetch(
+              `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+              {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  contents: [{ parts: [{ text: prompt }] }]
+                })
+              }
+            );
+            const data = await resp.json();
+            const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || JSON.stringify(data, null, 2);
+            out.textContent = reply;
+          } catch (err) {
+            out.textContent = 'Request error: ' + err.message;
+          }
+        }
+      );
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function refreshAllViews() {
+      syncDrawerControls();
+      renderTextBoxes();
+      redrawNotepad();
+      renderReminders();
+      renderFoldersAndFiles();
+      renderAuditLog();
+      updateSecurityBadges();
+    }
+
+    /* =====================================================================
+       6. INITIALIZATION & AUTO-LOCK WATCHER
+       ===================================================================== */
+    window.addEventListener('online', updateSecurityBadges);
+    window.addEventListener('offline', updateSecurityBadges);
+
+    setInterval(() => {
+      if (vaultKey && appState.autoLockMinutes > 0) {
+        const elapsedMs = Date.now() - lastActivityTime;
+        if (elapsedMs >= appState.autoLockMinutes * 60 * 1000) {
+          lockVaultNow();
+        }
+      }
+    }, 10000);
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      initNotepadCanvas();
+      initColorPad();
+      renderMixingWells();
+      renderColorUI();
+
+      try {
+        await openVaultDB();
+      } catch (_) {}
+
+      const plainRaw = localStorage.getItem(STORAGE_KEYS.plainFallback);
+      if (plainRaw) {
+        try {
+          Object.assign(appState, JSON.parse(plainRaw));
+        } catch (_) {}
+      }
+
+      const dateInput = document.getElementById('reminder-date-input');
+      if (dateInput && !dateInput.value) {
+        dateInput.value = new Date().toISOString().slice(0, 10);
+      }
+
+      document.getElementById('autolock-select').value = String(appState.autoLockMinutes ?? 5);
+      refreshAllViews();
+      openModule('notepad');
+
+      const hasEncrypted = Boolean(localStorage.getItem(STORAGE_KEYS.vault) && localStorage.getItem(STORAGE_KEYS.meta));
+      if (hasEncrypted) {
+        openPasscodeModal('unlock');
+      } else {
+        openPasscodeModal('setup');
+      }
+    });
+  </script>
+</body>
+</html>
